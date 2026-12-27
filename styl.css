@@ -1,0 +1,28 @@
+@font-face { font-family: Atkinson; src: url(atkinson_regular.ttf); font-weight: 400; }
+@font-face { font-family: Atkinson; src: url(atkinson_bold.ttf); font-weight: 700; }
+:root { color-scheme: light dark; --tlo: #f3f5fc; --karta: #fff; --tekst: #1a2140; --opis: #4a5275; --atrament: #2b45c9; --na: #fff; --linia: #cdd3e8; }
+@media (prefers-color-scheme: dark) { :root { --tlo: #0f1326; --karta: #1a2040; --tekst: #e9ecfa; --opis: #bcc4e4; --atrament: #afbdff; --na: #111e5c; --linia: #363e63; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--tlo); color: var(--tekst); font: 400 1.15rem/1.6 Atkinson, system-ui, sans-serif; }
+main, header, footer { max-width: 44rem; margin: 0 auto; padding: 1.5rem 1.25rem; }
+header a { font-weight: 700; font-size: 1.3rem; color: var(--tekst); text-decoration: none; }
+h1 { font-size: clamp(2rem, 6vw, 2.9rem); line-height: 1.15; margin: 1rem 0; text-wrap: balance; }
+h2 { font-size: 1.45rem; margin: 2.2rem 0 .5rem; }
+a { color: var(--atrament); }
+li { margin: .35rem 0; }
+.karta { background: var(--karta); border: 1px solid var(--linia); border-radius: 1.5rem; padding: 1.25rem 1.5rem; margin: 1.25rem 0; }
+.szlaczek { display: block; width: 100%; height: auto; stroke: var(--atrament); fill: none; stroke-width: 6; stroke-linecap: round; }
+.uwaga { background: #ffe8dc; color: #1a2140; padding: 1rem 1.25rem; border-radius: 1rem; }
+table { border-collapse: collapse; width: 100%; } td, th { text-align: left; vertical-align: top; padding: .5rem .75rem .5rem 0; border-bottom: 1px solid var(--linia); }
+.przewin { overflow-x: auto; }
+footer { color: var(--opis); border-top: 1px solid var(--linia); margin-top: 3rem; }
+.dane { font-size: 1rem; line-height: 1.45; }
+@media (max-width: 46rem) {
+  .dane tr:first-child { display: none; }
+  .dane tr, .dane td { display: block; }
+  .dane tr { background: var(--karta); border: 1px solid var(--linia); border-radius: 1rem; padding: .75rem 1rem; margin: .75rem 0; }
+  .dane td { border: 0; padding: .3rem 0; }
+  .dane td::before { content: attr(data-nazwa); display: block; font-size: .9rem; color: var(--opis); }
+  .dane td:first-child { font-weight: 700; }
+  .dane td:first-child::before { font-weight: 400; }
+}
